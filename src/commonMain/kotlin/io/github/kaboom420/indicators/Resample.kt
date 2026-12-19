@@ -18,8 +18,9 @@ public fun Bar.combine(next: Bar): Bar {
 
 /**
  * Combine completed base bars into fixed-duration UTC intervals. Never emits partial periods.
- * Uses strict continuity and alignment so an outage cannot silently produce a smaller bar.
- * The first source bar must begin on a target boundary. No future source values are used.
+ * A group that starts mid-period or loses a source bar to a gap is dropped rather than shortened,
+ * and aggregation resumes at the next target boundary. Duplicate or earlier times are rejected.
+ * No future source values are used.
  *
  * @param baseMillis Length of each input in milliseconds.
  * @param targetMillis Length of each output in milliseconds, an integral multiple of [baseMillis].
@@ -33,12 +34,22 @@ public fun resample(baseMillis: Long, targetMillis: Long, offsetMillis: Long = 0
     var previous: Long? = null
     Evaluation { b, c ->
         val prior = previous
-        require(prior == null || (b.time > prior && b.time - prior == baseMillis)) { "Gap or duplicate input" }
-        require(count > 0 || b.time.mod(targetMillis) == offsetMillis.mod(targetMillis)) { "Unaligned start" }
-        val value = part?.combine(b) ?: b
-        val complete = count + 1 == ratio
+        require(prior == null || b.time > prior) { "Duplicate or out-of-order input" }
+        val continues = part != null && prior != null && b.time - prior == baseMillis
+        val opens = b.time.mod(targetMillis) == offsetMillis.mod(targetMillis)
+        val value = when {
+            continues -> part?.combine(b)
+            opens -> b
+            else -> null
+        }
+        val filled = when {
+            continues -> count + 1
+            opens -> 1L
+            else -> 0L
+        }
+        val complete = value != null && filled == ratio
         if (c) {
-            count = if (complete) 0 else count + 1
+            count = if (complete || value == null) 0 else filled
             part = if (complete) null else value
             previous = b.time
         }

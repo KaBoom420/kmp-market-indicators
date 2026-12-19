@@ -118,9 +118,10 @@ private fun pivot(left: Int, right: Int, high: Boolean): Scalar = indicator {
  * @property base Midrange of the medium period.
  * @property leadingA Mean of conversion and base, computed now.
  * @property leadingB Midrange of the longest period, computed now.
- * @property cloudTop Top of the cloud visible today, calculated [displacement] bars ago.
+ * @property cloudTop Top of the cloud visible today, calculated [displacement] − 1 bars ago.
  * @property cloudBottom Bottom of today's cloud.
- * @property displacement Number of bars used for plotting the leading spans.
+ * @property displacement Displacement setting. As in the TradingView built-in, the current bar counts
+ *   as the first one, so the leading spans are plotted [displacement] − 1 bars ahead.
  */
 public data class Ichimoku(
     public val conversion: Double?,
@@ -133,7 +134,8 @@ public data class Ichimoku(
 )
 
 /**
- * Ichimoku cloud. Raw leading spans belong at index i + [displacement]. The lagging line
+ * Ichimoku cloud. Raw leading spans belong at index i + [displacement] − 1, which matches the
+ * TradingView built-in for the same settings. Zero and one both leave the spans unshifted. The lagging line
  * is the current close plotted back in time and is deliberately omitted from historical inputs.
  */
 public fun ichimoku(short: Int = 9, medium: Int = 26, long: Int = 52, displacement: Int = 26): Study<Ichimoku> =
@@ -142,7 +144,7 @@ public fun ichimoku(short: Int = 9, medium: Int = 26, long: Int = 52, displaceme
         val quick = donchian(short)
         val basis = donchian(medium)
         val slow = donchian(long)
-        val a = if (displacement > 0) lag(displacement) else null
+        val a = if (displacement > 1) lag(displacement - 1) else null
         val b = a?.fresh()
         Evaluation { bar, c ->
             val t = quick.step(bar, c)?.basis

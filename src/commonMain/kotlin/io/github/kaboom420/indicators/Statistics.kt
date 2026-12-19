@@ -55,22 +55,68 @@ public fun meanDeviation(period: Int): Scalar = indicator {
     }
 }
 
-/** Quantile using linear interpolation between adjacent order statistics. [fraction] is in 0..1. */
+/**
+ * Quantile using linear interpolation between adjacent order statistics. [fraction] is in 0..1.
+ * The previous observations stay sorted, so each bar costs a binary search plus one array shift.
+ */
 public fun quantile(period: Int, fraction: Double): Scalar = indicator {
     require(fraction in 0.0..1.0)
     val w = Window(period)
-    val scratch = DoubleArray(period)
+    val sorted = SortedValues(period - 1)
     val rank = (period - 1) * fraction
     val a = floor(rank).toInt()
     Evaluation { x, c ->
         val result = if (!w.ready) null else {
-            scratch[0] = x
-            for (i in 1 until period) scratch[i] = w[i - 1]
-            scratch.sort()
-            scratch[a] + (rank - a) * (scratch[minOf(a + 1, period - 1)] - scratch[a])
+            val low = sorted.withCandidate(a, x)
+            low + (rank - a) * (sorted.withCandidate(minOf(a + 1, period - 1), x) - low)
         }
-        if (c) w.add(x)
+        if (c) {
+            if (sorted.size == period - 1 && period > 1) sorted.remove(w[period - 2])
+            if (period > 1) sorted.insert(x)
+            w.add(x)
+        }
         result
+    }
+}
+
+// Ascending values in Double.compareTo order, the same order DoubleArray.sort uses.
+internal class SortedValues(capacity: Int) {
+    private val values = DoubleArray(capacity)
+    var size = 0
+        private set
+
+    private fun lowerBound(x: Double): Int {
+        var lo = 0
+        var hi = size
+        while (lo < hi) {
+            val mid = (lo + hi) ushr 1
+            if (values[mid].compareTo(x) < 0) lo = mid + 1 else hi = mid
+        }
+        return lo
+    }
+
+    fun insert(x: Double) {
+        val at = lowerBound(x)
+        values.copyInto(values, at + 1, at, size)
+        values[at] = x
+        size++
+    }
+
+    fun remove(x: Double) {
+        val at = lowerBound(x)
+        require(at < size && values[at].compareTo(x) == 0) { "Value is not in the window" }
+        values.copyInto(values, at, at + 1, size)
+        size--
+    }
+
+    /** Order statistic [k] of these values together with [candidate]. */
+    fun withCandidate(k: Int, candidate: Double): Double {
+        val p = lowerBound(candidate)
+        return when {
+            k < p -> values[k]
+            k == p -> candidate
+            else -> values[k - 1]
+        }
     }
 }
 

@@ -41,7 +41,8 @@ public data class Reading<T : Any>(
  *
  * @param prototype Calculator to clone once per subscriber.
  * @param intervalMillis Pass the expected fixed duration to reject missing closes.
- * @param seed Chronological, confirmed bars strictly before the first live bar.
+ * @param seed Chronological, confirmed bars. Seed bars that open at or after the first live bar are
+ * dropped, so a full REST window that ends with the still-open candle can be passed as is.
  * The upstream owner is responsible for connecting, deduplicating old frames and replaying gaps.
  * Repeated identical final frames are ignored. A conflicting close fails the collection.
  */
@@ -51,10 +52,13 @@ public fun <T : Any> Flow<CandleUpdate>.study(
     seed: List<Candle> = emptyList(),
 ): Flow<Reading<T>> = flow {
     val stream = CandleStream(prototype, intervalMillis)
-    for (bar in seed) stream.update(bar.toBar(), true)
     var symbol: Symbol? = null
     this@study.collect { update ->
         require(symbol == null || symbol == update.symbol) { "A study requires a single symbol" }
+        if (symbol == null) {
+            // The live stream decides which seed bars are history. REST returns the open candle last.
+            for (bar in seed) if (bar.openTime < update.candle.openTime) stream.update(bar.toBar(), true)
+        }
         symbol = update.symbol
         val bar = update.candle.toBar()
         val previous = stream.size

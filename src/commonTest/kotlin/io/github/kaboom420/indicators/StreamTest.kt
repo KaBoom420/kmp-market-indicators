@@ -36,9 +36,8 @@ class StreamTest {
 
     @Test fun fullBucketsOnly() {
         val combine = resample(60_000, 120_000)
-        assertFailsWith<IllegalArgumentException> { combine.push(second) }
         assertNull(combine.push(first))
-        assertFailsWith<IllegalArgumentException> { combine.push(first.copy(time = 120_000L)) }
+        assertFailsWith<IllegalArgumentException> { combine.push(first) }
         val both = Bar(0L, 10.0, 13.0, 8.0, 9.0, 5.0, 52.0, 2.5)
         assertEquals(both, combine.preview(second))
         assertNull(combine.preview(second.copy(turnover = null))?.turnover)
@@ -47,6 +46,23 @@ class StreamTest {
         assertNull(combine.push(first.copy(time = 120_000L)))
         assertFailsWith<IllegalArgumentException> { resample(60_000, 90_000) }
         assertFailsWith<IllegalArgumentException> { first.combine(first) }
+    }
+
+    @Test fun incompleteBucketsAreSkipped() {
+        val combine = resample(60_000, 180_000)
+        fun at(minute: Long) = first.copy(time = minute * 60_000L)
+        // A live stream that starts mid-period waits for the next boundary.
+        assertNull(combine.push(at(1)))
+        assertNull(combine.push(at(2)))
+        assertNull(combine.push(at(3)))
+        assertNull(combine.push(at(4)))
+        assertEquals(180_000L, combine.push(at(5))?.time)
+        // A missing source bar drops that group instead of emitting a shorter one.
+        assertNull(combine.push(at(6)))
+        assertNull(combine.push(at(8)))
+        assertNull(combine.push(at(9)))
+        assertNull(combine.push(at(10)))
+        assertEquals(540_000L, combine.push(at(11))?.time)
     }
 
     @Test fun quotedTurnoverAndSessionBoundaries() {

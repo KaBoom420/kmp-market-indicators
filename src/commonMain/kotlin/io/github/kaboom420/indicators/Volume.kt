@@ -226,8 +226,10 @@ public fun volumeDelta(): Study<Double> = indicator {
 /**
  * Sum of observed buy/sell differences per session. A missing observation invalidates the
  * session until the next reset, avoiding a misleading partial total after a data gap.
+ * Sessions reset on UTC day changes by default, as for [vwap]. Return a constant key for one
+ * running total over the whole history.
  */
-public fun cvd(session: (Bar) -> Long = { 0L }): Study<Double> = indicator {
+public fun cvd(session: (Bar) -> Long = { sessionId(it.time) }): Study<Double> = indicator {
     var key: Long? = null
     var running: Double? = 0.0
     Evaluation { b, c ->

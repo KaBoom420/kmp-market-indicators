@@ -59,7 +59,7 @@ suspend fun consume(updates: Flow<CandleUpdate>) {
 }
 ```
 
-Use one symbol and interval per collection. A collector owns its own history. Callers must backfill after outages, synchronize exchange time when selecting a REST seed and keep the last close out of the seed if it is still forming. A gap causes a failure with a fixed interval. Cancel and restart with a corrected seed. Duplicate final frames with identical bars do not emit another result.
+Use one symbol and interval per collection. A collector owns its own history. Callers must backfill after outages, and synchronize exchange time when selecting a REST seed. Seed bars that open at or after the first live bar are dropped, so a still-forming last REST candle is never committed as closed. A gap causes a failure with a fixed interval. Cancel and restart with a corrected seed. Duplicate final frames with identical bars do not emit another result.
 
 | Conversion | Purpose |
 | --- | --- |

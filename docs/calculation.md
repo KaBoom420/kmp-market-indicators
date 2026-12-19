@@ -55,7 +55,7 @@ A scalar `null` represents warm-up or an undefined result. The `DoubleArray` bat
 
 `vwap()` weights typical candle prices, (high + low + close) / 3. `vwap(VolumePrice.TRADED)` divides the sum of quote turnover by the sum of base volume and requires reported turnover for each positive-volume candle. It is accurate to the precision of the supplied totals and floating-point arithmetic. The deviation bands use bar prices. Individual trade dispersion cannot be inferred from those totals.
 
-Sessions reset at 00:00 UTC by default. If history begins after the open, the first session is partial. Use `anchoredVwap(time)` or a session key to customize it. `cvd()` sums 2 × taker-buy volume − total volume. A missing taker field invalidates the running total until the next session boundary.
+Sessions reset at 00:00 UTC by default. If history begins after the open, the first session is partial. Use `anchoredVwap(time)` or a session key to customize it. `cvd()` sums 2 × taker-buy volume − total volume. It also resets at 00:00 UTC by default. A missing taker field invalidates the running total until the next session boundary. Pass `cvd { 0L }` for one total over the whole history.
 
 ### Ticks and book depth
 
@@ -80,7 +80,7 @@ val oneHour = resample(baseMillis = 60_000L, targetMillis = 3_600_000L)
 val hourlyRsi = oneHour.then(rsi(14).onClose())
 ```
 
-The resampler accepts aligned, consecutive observations. Only complete groups emit an aggregate. Heikin-Ashi prices are synthetic display values.
+The resampler emits only complete groups. It drops a group that starts mid-period or loses a source bar to a gap, then resumes at the next boundary. Duplicate or earlier times are rejected. Heikin-Ashi prices are synthetic display values.
 
 ## Work and memory
 

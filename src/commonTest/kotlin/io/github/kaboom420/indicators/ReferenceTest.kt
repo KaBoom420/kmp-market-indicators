@@ -73,6 +73,36 @@ class ReferenceTest {
         }
     }
 
+    @Test fun ichimokuCloudMatchesTradingViewOffset() {
+        val rng = Random(2626)
+        val bars = List(300) { i ->
+            val open = 100 + rng.nextInt(-40, 40) / 4.0
+            val close = 100 + rng.nextInt(-40, 40) / 4.0
+            Bar(i * 60_000L, open, max(open, close) + rng.nextInt(0, 8) / 4.0, min(open, close) - rng.nextInt(0, 8) / 4.0, close)
+        }
+        fun mid(i: Int, n: Int): Double? = if (i + 1 < n) null else
+            bars.subList(i + 1 - n, i + 1).let { w -> (w.maxOf { it.high } + w.minOf { it.low }) / 2 }
+        fun spanA(i: Int): Double? { val t = mid(i, 9); val k = mid(i, 26); return if (t == null || k == null) null else (t + k) / 2 }
+        val stream = ichimoku()
+        for (i in bars.indices) {
+            val actual = stream.push(bars[i])
+            // TradingView plots the spans with offset = displacement - 1, so today's cloud comes from 25 bars ago.
+            val source = i - 25
+            val a = if (source < 0) null else spanA(source)
+            val b = if (source < 0) null else mid(source, 52)
+            if (a == null || b == null) assertNull(actual?.cloudTop) else {
+                near(max(a, b), actual?.cloudTop)
+                near(min(a, b), actual?.cloudBottom)
+            }
+        }
+        val unshifted = ichimoku(displacement = 1)
+        for (i in bars.indices) {
+            val actual = unshifted.push(bars[i])
+            val a = spanA(i); val b = mid(i, 52)
+            if (a != null && b != null) near(max(a, b), actual?.cloudTop)
+        }
+    }
+
     @Test fun highOffsetsAndSmallPriceChanges() {
         val sd = stdev(40)
         val ma = wma(40)

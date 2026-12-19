@@ -47,6 +47,17 @@ class BinanceAdapterTest {
         }
     }
 
+    @Test fun seedSkipsTheStillOpenRestCandle() = runTest {
+        val next = candle.copy(openTime = 60000L, closeTime = 119999L)
+        val window = listOf(candle, next.copy(close = Decimal("90")))
+        val values = flowOf(
+            CandleUpdate(btc, 90001L, next.copy(close = Decimal("98")), false),
+            CandleUpdate(btc, 120000L, next, true),
+        ).study(sma(2).onClose(), 60000L, window).toList()
+        assertEquals(listOf(96.0, 94.0), values.map { it.value })
+        assertEquals(listOf(1L, 2L), values.map { it.completed })
+    }
+
     @Test fun depthAndSpread() {
         val bid = Decimal("89")
         val ask = Decimal("91")
