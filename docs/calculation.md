@@ -51,6 +51,14 @@ Indices below start at zero. The first valid observation can be later if a requi
 
 A scalar `null` represents warm-up or an undefined result. The `DoubleArray` batch API uses `NaN`. Multi-line outputs can have some missing columns while others are ready. Chained studies advance the second stage only on an available result. This matters when comparing deltas to vendors that propagate gaps or forward-fill them.
 
+### Alignment and smoothing
+
+For HMA(n), the two short windows are max(1, floor(n / 2)) and max(1, floor(√n)).
+For example, HMA(15) uses weights over 7 and 15 bars followed by a 3-bar WMA.
+For Ichimoku, a span calculated at index i is displayed at i + max(0, displacement − 1).
+The default displacement of 26 therefore uses spans computed 25 bars earlier.
+Compare studies using the same rounding, alignment and session rules.
+
 ### Session volume
 
 `vwap()` weights typical candle prices, (high + low + close) / 3. `vwap(VolumePrice.TRADED)` divides the sum of quote turnover by the sum of base volume and requires reported turnover for each positive-volume candle. It is accurate to the precision of the supplied totals and floating-point arithmetic. The deviation bands use bar prices. Individual trade dispersion cannot be inferred from those totals.
@@ -84,6 +92,6 @@ The resampler emits only complete groups. It drops a group that starts mid-perio
 
 ## Work and memory
 
-Calculators keep state rather than a copy of the input history. Rolling means, Wilder smoothing and recursive EMA updates cost constant amortized work. Order statistics, median and deviation-based studies may scan or sort a window. A batch produces an aligned array or list and therefore allocates space proportional to its length. Profile construction groups ticks and sorts occupied rows.
+Calculators keep state rather than a copy of the input history. Rolling means, Wilder smoothing and recursive EMA updates cost constant amortized work. Quantiles and the median keep a sorted window. A preview uses binary search. A commit can move O(n) values. Deviation-based studies may scan a window. A batch produces an aligned array or list and therefore allocates space proportional to its length. Profile construction groups ticks and sorts occupied rows.
 
 Inspect the [typed sources](../src/commonMain/kotlin/io/github/kaboom420/indicators), [batch comparisons](../src/commonTest/kotlin/io/github/kaboom420/indicators/ReferenceTest.kt) and [boundary cases](../src/commonTest/kotlin/io/github/kaboom420/indicators/StreamTest.kt) for details.

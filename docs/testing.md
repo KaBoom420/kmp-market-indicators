@@ -1,10 +1,10 @@
-# Verification · 0.1.0
+# Verification · 0.3.0
 
 [Home](../README.md) · [Calculation rules](calculation.md) · [Study catalogue](catalogue.md) · [Contributing](../CONTRIBUTING.md)
 
 ## Verify a download
 
-Download [SHA256SUMS](https://github.com/KaBoom420/kmp-market-indicators/releases/download/v0.1.0/SHA256SUMS) and the desired archive from [the same release](https://github.com/KaBoom420/kmp-market-indicators/releases/tag/v0.1.0). Run the check in the download directory before extracting the archive.
+Download [SHA256SUMS](https://github.com/KaBoom420/kmp-market-indicators/releases/download/v0.3.0/SHA256SUMS) and the desired archive from [the same release](https://github.com/KaBoom420/kmp-market-indicators/releases/tag/v0.3.0). Run the check in the download directory before extracting the archive.
 
 ```sh
 # Linux
@@ -12,6 +12,8 @@ sha256sum --check --ignore-missing SHA256SUMS
 # macOS, with both ZIPs
 shasum -a 256 -c SHA256SUMS
 ```
+
+When switching versions in a checkout, move the old `.market-deps` directory aside before running the bootstrap script again. It will verify every new download against its pinned checksum.
 
 A GitHub-generated source ZIP lacks staged binaries. Use the starter ZIP to consume the prebuilt release. Its `build/staging` directory contains three root artifacts and their platform variants in Maven layout. The separate Dokka archive has a landing page for all three references.
 
@@ -30,7 +32,7 @@ python3 tools/verify_publication.py
 ./gradlew -p examples run --args="--catalogue"
 ```
 
-`tools/bootstrap.py` uses the standard library only. It pins the [Binance KMP Connector 0.2.0 starter](https://github.com/KaBoom420/binance-kmp-connector/releases/tag/v0.2.0) by SHA-256. Unzip the connector yourself only if you prefer to set up your Maven repository manually. No GitHub token or API key is required. A browser executable is needed for Karma tests. Set `CHROME_BIN` if it is outside the standard search path.
+`tools/bootstrap.py` uses the standard library only. It pins the [Binance KMP Connector 0.3.0 starter](https://github.com/KaBoom420/binance-kmp-connector/releases/tag/v0.3.0) by SHA-256. Unzip the connector yourself only if you prefer to set up your Maven repository manually. No GitHub token or API key is required. A browser executable is needed for Karma tests. Set `CHROME_BIN` if it is outside the standard search path.
 
 `check` runs supported targets on the host. Android instrumentation and Apple checks are separate. A Linux run alone cannot validate all platforms.
 
@@ -46,14 +48,14 @@ python3 tools/verify_publication.py
 
 | Platform | Checks run | Scope |
 | --- | ---: | --- |
-| JVM on Linux and macOS | 22 each | 17 core, 4 adapter and a JVM discovery test |
-| Android host | 21 | Shared core and adapter |
-| Android emulator, API 34 x86_64 | 21 | Instrumented test APKs |
-| Linux x64 and macOS arm64 | 21 each | Kotlin/Native executables |
-| iOS arm64 simulator | 21 | Native test executables on a simulator |
+| JVM on Linux and macOS | 27 each | 21 core, 5 adapter and a JVM discovery test |
+| Android host | 26 | Shared core and adapter |
+| Android emulator, API 34 x86_64 | 26 | Instrumented test APKs |
+| Linux x64 and macOS arm64 | 26 each | Kotlin/Native executables |
+| iOS arm64 simulator | 26 | Native test executables on a simulator |
 | iOS arm64 device target | Compile only | Physical hardware was not tested |
-| Kotlin/JS | 21 each | Node.js and headless Chrome |
-| Kotlin/Wasm JS | 21 each | Node.js and headless Chrome |
+| Kotlin/JS | 26 each | Node.js and headless Chrome |
+| Kotlin/Wasm JS | 26 each | Node.js and headless Chrome |
 
 The four registry tests iterate across many definitions. They do not prove numerical equivalence with every external chart vendor. [CatalogueTest](../src/commonTest/kotlin/io/github/kaboom420/indicators/CatalogueTest.kt) exercises default definitions, replacements, independent state, flat prices and empty volume. [ReferenceTest](../src/commonTest/kotlin/io/github/kaboom420/indicators/ReferenceTest.kt) compares rolling calculations to direct window recomputation, checks high-offset prices, Wilder averages and pivot timing. [StreamTest](../src/commonTest/kotlin/io/github/kaboom420/indicators/StreamTest.kt) covers timestamps, resampling, turnover, aggressor volume, quotes and tick profiles.
 

@@ -42,7 +42,7 @@ public data class Reading<T : Any>(
  * @param prototype Calculator to clone once per subscriber.
  * @param intervalMillis Pass the expected fixed duration to reject missing closes.
  * @param seed Chronological, confirmed bars. Seed bars that open at or after the first live bar are
- * dropped, so a full REST window that ends with the still-open candle can be passed as is.
+ * ignored. Confirm any earlier seed close before subscribing, especially at interval boundaries.
  * The upstream owner is responsible for connecting, deduplicating old frames and replaying gaps.
  * Repeated identical final frames are ignored. A conflicting close fails the collection.
  */

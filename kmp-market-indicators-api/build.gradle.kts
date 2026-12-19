@@ -11,7 +11,7 @@ plugins {
 }
 
 group = "io.github.kaboom420"
-version = "0.1.0"
+version = "0.3.0"
 
 kotlin {
     explicitApi()

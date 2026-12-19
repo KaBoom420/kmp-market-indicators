@@ -16,7 +16,7 @@
 
 **Technical indicators for historical candles and live markets, written in Kotlin Multiplatform.** Feed one price at a time or replay a whole history. Preview an unfinished candle without counting it twice. The same code runs in a mobile app, a browser or a backend service.
 
-**[v0.1.0](https://github.com/KaBoom420/kmp-market-indicators/releases/tag/v0.1.0)** &nbsp; · &nbsp; [Starter ZIP](https://github.com/KaBoom420/kmp-market-indicators/releases/download/v0.1.0/kmp-market-indicators-0.1.0-starter.zip) &nbsp; · &nbsp; [API reference](https://github.com/KaBoom420/kmp-market-indicators/releases/download/v0.1.0/kmp-market-indicators-0.1.0-dokka.zip) &nbsp; · &nbsp; [SHA-256](https://github.com/KaBoom420/kmp-market-indicators/releases/download/v0.1.0/SHA256SUMS) &nbsp; · &nbsp; [Apache 2.0](LICENSE)
+**[v0.3.0](https://github.com/KaBoom420/kmp-market-indicators/releases/tag/v0.3.0)** &nbsp; · &nbsp; [Starter ZIP](https://github.com/KaBoom420/kmp-market-indicators/releases/download/v0.3.0/kmp-market-indicators-0.3.0-starter.zip) &nbsp; · &nbsp; [API reference](https://github.com/KaBoom420/kmp-market-indicators/releases/download/v0.3.0/kmp-market-indicators-0.3.0-dokka.zip) &nbsp; · &nbsp; [SHA-256](https://github.com/KaBoom420/kmp-market-indicators/releases/download/v0.3.0/SHA256SUMS) &nbsp; · &nbsp; [Apache 2.0](LICENSE)
 
 | Candle studies | Categories | Kotlin targets | Required exchange accounts |
 | ---: | ---: | ---: | ---: |
@@ -42,10 +42,10 @@ A replay calls `push` once per confirmed price. A live chart can call `preview` 
 
 ## Quick start
 
-Download the **[starter ZIP](https://github.com/KaBoom420/kmp-market-indicators/releases/download/v0.1.0/kmp-market-indicators-0.1.0-starter.zip)**, [verify it](docs/testing.md#verify-a-download) and unpack it. Run the included example with JDK 21. Windows users can substitute `gradlew.bat`.
+Download the **[starter ZIP](https://github.com/KaBoom420/kmp-market-indicators/releases/download/v0.3.0/kmp-market-indicators-0.3.0-starter.zip)**, [verify it](docs/testing.md#verify-a-download) and unpack it. Run the included example with JDK 21. Windows users can substitute `gradlew.bat`.
 
 ```sh
-cd kmp-market-indicators-0.1.0
+cd kmp-market-indicators-0.3.0
 ./gradlew -p examples run
 ```
 
@@ -53,7 +53,7 @@ The example uses bundled Maven artifacts and synthetic observations. It needs no
 
 ### Add to a project
 
-Version 0.1.0 is distributed through GitHub Releases. Maven Central is pending. Copy the starter's `build/staging` directory to `vendor/indicators` at the root of your application. Add its repository to the existing repositories in `settings.gradle.kts`.
+Version 0.3.0 is distributed through GitHub Releases. Maven Central is pending. Copy the starter's `build/staging` directory to `vendor/indicators` at the root of your application. Add its repository to the existing repositories in `settings.gradle.kts`.
 
 ```kotlin
 dependencyResolutionManagement {
@@ -74,7 +74,7 @@ Choose one dependency in `build.gradle.kts`.
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            api("io.github.kaboom420:kmp-market-indicators:0.1.0")
+            api("io.github.kaboom420:kmp-market-indicators:0.3.0")
         }
     }
 }
@@ -84,7 +84,7 @@ kotlin {
 | --- | --- |
 | `kmp-market-indicators` | Typed calculations and a searchable registry. No UI, exchange SDK or network connection required. |
 | `kmp-market-indicators-api` | Small OHLCV and study interfaces for authors of charts, editors and optional plugins. |
-| `kmp-market-indicators-binance` | The full library plus conversions and streaming operators for [Binance KMP Connector 0.2.0](https://github.com/KaBoom420/binance-kmp-connector). [Install both repositories](docs/binance.md). |
+| `kmp-market-indicators-binance` | The full library plus conversions and streaming operators for [Binance KMP Connector 0.3.0](https://github.com/KaBoom420/binance-kmp-connector). [Install both repositories](docs/binance.md). |
 
 For a source checkout, generate the same local Maven directory with `./gradlew publishAllPublicationsToStagingRepository`. The optional exchange module has a [separate build switch](docs/binance.md#build-from-source).
 

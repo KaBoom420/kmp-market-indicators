@@ -1,12 +1,12 @@
 # Optional Binance adapter
 
-[Home](../README.md) · [Runnable example](../examples/src/binance/kotlin/Exchange.kt) · [Connector v0.2.0](https://github.com/KaBoom420/binance-kmp-connector/releases/tag/v0.2.0)
+[Home](../README.md) · [Runnable example](../examples/src/binance/kotlin/Exchange.kt) · [Connector v0.3.0](https://github.com/KaBoom420/binance-kmp-connector/releases/tag/v0.3.0)
 
 The independent indicators work with any data source. The optional module accepts public market models from Binance KMP Connector and returns the same typed indicator inputs. It does not create clients, open sockets, supply credentials or access an exchange account.
 
 ## Quick run
 
-Starting in the unpacked indicator starter with JDK 21 and Python 3.9 or later, run the following commands. The first downloads the [public connector starter](https://github.com/KaBoom420/binance-kmp-connector/releases/tag/v0.2.0), checks its pinned SHA-256 and extracts only the local Maven repository. Pass `--archives /path/to/downloads` to use an existing ZIP instead.
+Starting in the unpacked indicator starter with JDK 21 and Python 3.9 or later, run the following commands. The first downloads the [public connector starter](https://github.com/KaBoom420/binance-kmp-connector/releases/tag/v0.3.0), checks its pinned SHA-256 and extracts only the local Maven repository. Pass `--archives /path/to/downloads` to use an existing ZIP instead.
 
 ```sh
 python3 tools/bootstrap.py
@@ -36,7 +36,7 @@ dependencyResolutionManagement {
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation("io.github.kaboom420:kmp-market-indicators-binance:0.1.0")
+            implementation("io.github.kaboom420:kmp-market-indicators-binance:0.3.0")
         }
     }
 }
@@ -59,13 +59,13 @@ suspend fun consume(updates: Flow<CandleUpdate>) {
 }
 ```
 
-Use one symbol and interval per collection. A collector owns its own history. Callers must backfill after outages, and synchronize exchange time when selecting a REST seed. Seed bars that open at or after the first live bar are dropped, so a still-forming last REST candle is never committed as closed. A gap causes a failure with a fixed interval. Cancel and restart with a corrected seed. Duplicate final frames with identical bars do not emit another result.
+Use a separate collection for each symbol and interval. The adapter ignores seed bars at or after the first live open time. Supply confirmed closes for all earlier bars. If a candle rolls over between the REST call and the subscription, an earlier REST value may still be provisional. The example drops the newest REST observation to avoid committing such a value. With a fixed interval, a gap will stop collection. Fetch the missing closes, then restart with the corrected history. Identical duplicate closes do not emit another result.
 
 | Conversion | Purpose |
 | --- | --- |
 | `Candle.toBar()` | Linear OHLC, base volume, quote turnover and taker-buy volume |
 | `BookTicker.toQuote()` | Spread, midpoint, microprice and top-level imbalance |
-| `Level.toLevel()` | Positive standing book levels |
+| `BookLevel.toLevel()` | Positive standing book levels |
 | `Depth.imbalance(5)` | Five complete levels on each side, ordered best first |
 | `Trade.toPrint(tickSize)`, `AggregateTrade.toPrint(tickSize)` | Integer tick and aggressor side. A buyer acting as maker means the seller initiated the trade |
 

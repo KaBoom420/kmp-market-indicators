@@ -115,7 +115,7 @@ public fun trima(period: Int): Scalar {
     return sma((period + 1) / 2).then(sma(period / 2 + 1))
 }
 
-/** Hull moving average. Half the length and the square root both round down, as in Pine `ta.hma`. */
+/** Hull moving average. Both the half-length and square-root windows round down, with a minimum of one. */
 public fun hma(period: Int): Scalar = indicator {
     val slow = wma(period)
     val fast = wma(max(1, period / 2))

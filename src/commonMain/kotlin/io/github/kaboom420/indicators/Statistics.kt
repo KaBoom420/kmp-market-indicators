@@ -57,7 +57,7 @@ public fun meanDeviation(period: Int): Scalar = indicator {
 
 /**
  * Quantile using linear interpolation between adjacent order statistics. [fraction] is in 0..1.
- * The previous observations stay sorted, so each bar costs a binary search plus one array shift.
+ * The previous observations stay sorted, so each bar costs binary searches and up to two array shifts.
  */
 public fun quantile(period: Int, fraction: Double): Scalar = indicator {
     require(fraction in 0.0..1.0)
@@ -68,7 +68,13 @@ public fun quantile(period: Int, fraction: Double): Scalar = indicator {
     Evaluation { x, c ->
         val result = if (!w.ready) null else {
             val low = sorted.withCandidate(a, x)
-            low + (rank - a) * (sorted.withCandidate(minOf(a + 1, period - 1), x) - low)
+            val weight = rank - a
+            if (weight == 0.0) low else {
+                val high = sorted.withCandidate(a + 1, x)
+                // Opposite signs can overflow high - low even when both inputs are finite.
+                if (low < 0 && high > 0) low * (1 - weight) + high * weight
+                else low + weight * (high - low)
+            }
         }
         if (c) {
             if (sorted.size == period - 1 && period > 1) sorted.remove(w[period - 2])

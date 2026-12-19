@@ -12,8 +12,8 @@ kotlin {
 }
 
 dependencies {
-    implementation("io.github.kaboom420:kmp-market-indicators:0.1.0")
-    if (withBinance) implementation("io.github.kaboom420:kmp-market-indicators-binance:0.1.0")
+    implementation("io.github.kaboom420:kmp-market-indicators:0.3.0")
+    if (withBinance) implementation("io.github.kaboom420:kmp-market-indicators-binance:0.3.0")
 }
 
 application { mainClass.set(if (withBinance) "ExchangeKt" else "MainKt") }

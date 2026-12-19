@@ -53,6 +53,33 @@ class ReferenceTest {
         }
     }
 
+    @Test fun slidingQuantilesMatchFullSortWithTiesPreviewsAndExtremeValues() {
+        val data = List(87) { ((it * 17 + it / 7) % 9 - 4).toDouble() }
+        for (n in listOf(1, 2, 5, 16)) for (p in listOf(0.0, 0.1, 0.5, 0.75, 1.0)) {
+            val stream = quantile(n, p)
+            for ((i, x) in data.withIndex()) {
+                stream.preview(45.0)
+                val before = stream.preview(x)
+                val actual = stream.push(x)
+                assertEquals(before, actual)
+                if (i + 1 < n) {
+                    assertNull(actual)
+                } else {
+                    val sorted = data.subList(i + 1 - n, i + 1).sorted()
+                    val rank = (n - 1) * p
+                    val a = rank.toInt()
+                    val b = ceil(rank).toInt()
+                    near(sorted[a] + (sorted[b] - sorted[a]) * (rank - a), actual)
+                }
+            }
+        }
+        for (p in listOf(0.0, 0.5, 1.0)) {
+            val q = quantile(2, p)
+            assertNull(q.push(-Double.MAX_VALUE))
+            assertEquals((2 * p - 1) * Double.MAX_VALUE, q.push(Double.MAX_VALUE))
+        }
+    }
+
     @Test fun hullAverageRoundsTheSquareRootDown() {
         val rng = Random(4242)
         val data = List(400) { rng.nextInt(-500, 500) / 4.0 }
@@ -73,7 +100,7 @@ class ReferenceTest {
         }
     }
 
-    @Test fun ichimokuCloudMatchesTradingViewOffset() {
+    @Test fun ichimokuCountsCurrentBarInDisplacement() {
         val rng = Random(2626)
         val bars = List(300) { i ->
             val open = 100 + rng.nextInt(-40, 40) / 4.0
@@ -86,7 +113,7 @@ class ReferenceTest {
         val stream = ichimoku()
         for (i in bars.indices) {
             val actual = stream.push(bars[i])
-            // TradingView plots the spans with offset = displacement - 1, so today's cloud comes from 25 bars ago.
+            // A displacement of 26 includes the current bar, so look back 25 bars.
             val source = i - 25
             val a = if (source < 0) null else spanA(source)
             val b = if (source < 0) null else mid(source, 52)

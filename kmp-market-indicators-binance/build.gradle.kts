@@ -11,7 +11,7 @@ plugins {
 }
 
 group = "io.github.kaboom420"
-version = "0.1.0"
+version = "0.3.0"
 
 kotlin {
     explicitApi()
@@ -42,7 +42,7 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             api(project(":"))
-            api("io.github.kaboom420:binance-kmp-connector:0.2.0")
+            api("io.github.kaboom420:binance-kmp-connector:0.3.0")
         }
         commonTest.dependencies {
             implementation(kotlin("test"))

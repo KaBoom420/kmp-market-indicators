@@ -13,7 +13,7 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 PINS = [
-    ("binance-kmp-connector", "0.2.0", "24eadfd81e2fdd9eb022dba2f644cb8704dcaa3e9b838f56d1105e811631348a"),
+    ("binance-kmp-connector", "0.3.0", "47bdd2410bc514739a7bbf430f964d276d6eef632a6710ef459d7eec27f08153"),
 ]
 
 
