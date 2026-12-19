@@ -1,0 +1,612 @@
+public final class io/github/kaboom420/indicators/AveragesKt {
+	public static final fun alma (IDD)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun alma$default (IDDILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun cumulative ()Lio/github/kaboom420/indicators/Indicator;
+	public static final fun cumulativeMean ()Lio/github/kaboom420/indicators/Indicator;
+	public static final fun dema (ILio/github/kaboom420/indicators/Seed;)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun dema$default (ILio/github/kaboom420/indicators/Seed;ILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun efficiency (I)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun efficiency$default (IILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun ema (ILio/github/kaboom420/indicators/Seed;)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun ema$default (ILio/github/kaboom420/indicators/Seed;ILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun hma (I)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun kama (III)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun kama$default (IIIILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun lag (I)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun lag$default (IILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun rma (I)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun sma (I)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun smooth (IDLio/github/kaboom420/indicators/Seed;)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun smooth$default (IDLio/github/kaboom420/indicators/Seed;ILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun sum (I)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun t3 (ID)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun t3$default (IDILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun tema (ILio/github/kaboom420/indicators/Seed;)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun tema$default (ILio/github/kaboom420/indicators/Seed;ILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun trima (I)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun wma (I)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun zlema (I)Lio/github/kaboom420/indicators/Indicator;
+}
+
+public final class io/github/kaboom420/indicators/Bands {
+	public fun <init> (DDD)V
+	public final fun component1 ()D
+	public final fun component2 ()D
+	public final fun component3 ()D
+	public final fun copy (DDD)Lio/github/kaboom420/indicators/Bands;
+	public static synthetic fun copy$default (Lio/github/kaboom420/indicators/Bands;DDDILjava/lang/Object;)Lio/github/kaboom420/indicators/Bands;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBasis ()D
+	public final fun getLower ()D
+	public final fun getRelativeWidth ()Ljava/lang/Double;
+	public final fun getUpper ()D
+	public final fun getWidth ()D
+	public fun hashCode ()I
+	public final fun location (D)Ljava/lang/Double;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/kaboom420/indicators/BuiltInStudies : io/github/kaboom420/indicators/StudyLibrary {
+	public fun <init> ()V
+	public fun getAll ()Ljava/util/List;
+}
+
+public final class io/github/kaboom420/indicators/CandlePatterns {
+	public fun <init> (ZZZIIZZI)V
+	public final fun component1 ()Z
+	public final fun component2 ()Z
+	public final fun component3 ()Z
+	public final fun component4 ()I
+	public final fun component5 ()I
+	public final fun component6 ()Z
+	public final fun component7 ()Z
+	public final fun component8 ()I
+	public final fun copy (ZZZIIZZI)Lio/github/kaboom420/indicators/CandlePatterns;
+	public static synthetic fun copy$default (Lio/github/kaboom420/indicators/CandlePatterns;ZZZIIZZIILjava/lang/Object;)Lio/github/kaboom420/indicators/CandlePatterns;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDoji ()Z
+	public final fun getEngulfing ()I
+	public final fun getHammer ()Z
+	public final fun getHarami ()I
+	public final fun getInside ()Z
+	public final fun getInvertedHammer ()Z
+	public final fun getMarubozu ()I
+	public final fun getOutside ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/kaboom420/indicators/CandleStream {
+	public fun <init> (Lio/github/kaboom420/indicators/Indicator;Ljava/lang/Long;)V
+	public synthetic fun <init> (Lio/github/kaboom420/indicators/Indicator;Ljava/lang/Long;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun discardPreview ()V
+	public final fun getClosed ()Lio/github/kaboom420/indicators/Bar;
+	public final fun getIntervalMillis ()Ljava/lang/Long;
+	public final fun getLast ()Ljava/lang/Object;
+	public final fun getPending ()Lio/github/kaboom420/indicators/Bar;
+	public final fun getSize ()J
+	public final fun reset ()V
+	public final fun update (Lio/github/kaboom420/indicators/Bar;Z)Ljava/lang/Object;
+}
+
+public final class io/github/kaboom420/indicators/CandlesKt {
+	public static final fun candlePatterns (D)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun candlePatterns$default (DILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun geometry (Lio/github/kaboom420/indicators/Bar;)Lio/github/kaboom420/indicators/Geometry;
+}
+
+public final class io/github/kaboom420/indicators/Crossing : java/lang/Enum {
+	public static final field ABOVE Lio/github/kaboom420/indicators/Crossing;
+	public static final field BELOW Lio/github/kaboom420/indicators/Crossing;
+	public static final field NONE Lio/github/kaboom420/indicators/Crossing;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/kaboom420/indicators/Crossing;
+	public static fun values ()[Lio/github/kaboom420/indicators/Crossing;
+}
+
+public final class io/github/kaboom420/indicators/Directional {
+	public fun <init> (DDDLjava/lang/Double;)V
+	public final fun component1 ()D
+	public final fun component2 ()D
+	public final fun component3 ()D
+	public final fun component4 ()Ljava/lang/Double;
+	public final fun copy (DDDLjava/lang/Double;)Lio/github/kaboom420/indicators/Directional;
+	public static synthetic fun copy$default (Lio/github/kaboom420/indicators/Directional;DDDLjava/lang/Double;ILjava/lang/Object;)Lio/github/kaboom420/indicators/Directional;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAdx ()Ljava/lang/Double;
+	public final fun getDx ()D
+	public final fun getMinus ()D
+	public final fun getPlus ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/kaboom420/indicators/Directions {
+	public fun <init> (DD)V
+	public final fun component1 ()D
+	public final fun component2 ()D
+	public final fun copy (DD)Lio/github/kaboom420/indicators/Directions;
+	public static synthetic fun copy$default (Lio/github/kaboom420/indicators/Directions;DDILjava/lang/Object;)Lio/github/kaboom420/indicators/Directions;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDown ()D
+	public final fun getSpread ()D
+	public final fun getUp ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class io/github/kaboom420/indicators/Evaluation {
+	public abstract fun evaluate (Ljava/lang/Object;Z)Ljava/lang/Object;
+}
+
+public final class io/github/kaboom420/indicators/FlatWindow : java/lang/Enum {
+	public static final field MISSING Lio/github/kaboom420/indicators/FlatWindow;
+	public static final field NEUTRAL Lio/github/kaboom420/indicators/FlatWindow;
+	public static final field UPPER Lio/github/kaboom420/indicators/FlatWindow;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/kaboom420/indicators/FlatWindow;
+	public static fun values ()[Lio/github/kaboom420/indicators/FlatWindow;
+}
+
+public final class io/github/kaboom420/indicators/Footprint {
+	public fun <init> (JDD)V
+	public final fun component1 ()J
+	public final fun component2 ()D
+	public final fun component3 ()D
+	public final fun copy (JDD)Lio/github/kaboom420/indicators/Footprint;
+	public static synthetic fun copy$default (Lio/github/kaboom420/indicators/Footprint;JDDILjava/lang/Object;)Lio/github/kaboom420/indicators/Footprint;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBuys ()D
+	public final fun getDelta ()D
+	public final fun getSells ()D
+	public final fun getTick ()J
+	public final fun getVolume ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/kaboom420/indicators/Geometry {
+	public fun <init> (DDDDI)V
+	public final fun component1 ()D
+	public final fun component2 ()D
+	public final fun component3 ()D
+	public final fun component4 ()D
+	public final fun component5 ()I
+	public final fun copy (DDDDI)Lio/github/kaboom420/indicators/Geometry;
+	public static synthetic fun copy$default (Lio/github/kaboom420/indicators/Geometry;DDDDIILjava/lang/Object;)Lio/github/kaboom420/indicators/Geometry;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBody ()D
+	public final fun getBodyFraction ()D
+	public final fun getDirection ()I
+	public final fun getLower ()D
+	public final fun getRange ()D
+	public final fun getUpper ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/kaboom420/indicators/Ichimoku {
+	public fun <init> (Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;I)V
+	public final fun component1 ()Ljava/lang/Double;
+	public final fun component2 ()Ljava/lang/Double;
+	public final fun component3 ()Ljava/lang/Double;
+	public final fun component4 ()Ljava/lang/Double;
+	public final fun component5 ()Ljava/lang/Double;
+	public final fun component6 ()Ljava/lang/Double;
+	public final fun component7 ()I
+	public final fun copy (Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;I)Lio/github/kaboom420/indicators/Ichimoku;
+	public static synthetic fun copy$default (Lio/github/kaboom420/indicators/Ichimoku;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;IILjava/lang/Object;)Lio/github/kaboom420/indicators/Ichimoku;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBase ()Ljava/lang/Double;
+	public final fun getCloudBottom ()Ljava/lang/Double;
+	public final fun getCloudTop ()Ljava/lang/Double;
+	public final fun getConversion ()Ljava/lang/Double;
+	public final fun getDisplacement ()I
+	public final fun getLeadingA ()Ljava/lang/Double;
+	public final fun getLeadingB ()Ljava/lang/Double;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/kaboom420/indicators/Indicator {
+	public final fun calculate (Ljava/lang/Iterable;)Ljava/util/List;
+	public final fun fresh ()Lio/github/kaboom420/indicators/Indicator;
+	public final fun getCount ()J
+	public final fun getLast ()Ljava/lang/Object;
+	public final fun map (Lkotlin/jvm/functions/Function1;)Lio/github/kaboom420/indicators/Indicator;
+	public final fun on (Lkotlin/jvm/functions/Function1;)Lio/github/kaboom420/indicators/Indicator;
+	public final fun preview (Ljava/lang/Object;)Ljava/lang/Object;
+	public final fun push (Ljava/lang/Object;)Ljava/lang/Object;
+	public final fun reset ()V
+	public final fun then (Lio/github/kaboom420/indicators/Indicator;)Lio/github/kaboom420/indicators/Indicator;
+}
+
+public final class io/github/kaboom420/indicators/Level {
+	public fun <init> (DD)V
+	public final fun component1 ()D
+	public final fun component2 ()D
+	public final fun copy (DD)Lio/github/kaboom420/indicators/Level;
+	public static synthetic fun copy$default (Lio/github/kaboom420/indicators/Level;DDILjava/lang/Object;)Lio/github/kaboom420/indicators/Level;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPrice ()D
+	public final fun getQuantity ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/kaboom420/indicators/MomentumKt {
+	public static final fun awesome (II)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun awesome$default (IIILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun balanceOfPower ()Lio/github/kaboom420/indicators/Indicator;
+	public static final fun cci (ID)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun cci$default (IDILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun cmo (I)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun cmo$default (IILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun coppock (III)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun coppock$default (IIIILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun cutlerRsi (I)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun cutlerRsi$default (IILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun disparity (I)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun disparity$default (IILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun macd (IIILio/github/kaboom420/indicators/Seed;)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun macd$default (IIILio/github/kaboom420/indicators/Seed;ILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun ppo (IIILio/github/kaboom420/indicators/Seed;)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun ppo$default (IIILio/github/kaboom420/indicators/Seed;ILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun relativeVigor (I)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun relativeVigor$default (IILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun rsi (ILio/github/kaboom420/indicators/FlatWindow;)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun rsi$default (ILio/github/kaboom420/indicators/FlatWindow;ILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun stoch (III)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun stoch$default (IIIILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun stochRsi (IIII)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun stochRsi$default (IIIIILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun stochastic (I)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun stochastic$default (IILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun stochasticK (I)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun stochasticK$default (IILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun trix (I)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun trix$default (IILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun tsi (II)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun tsi$default (IIILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun ultimate (III)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun ultimate$default (IIIILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun williamsR (I)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun williamsR$default (IILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+}
+
+public final class io/github/kaboom420/indicators/OrderFlowKt {
+	public static final fun depthImbalance (Ljava/util/List;Ljava/util/List;IZ)D
+	public static synthetic fun depthImbalance$default (Ljava/util/List;Ljava/util/List;IZILjava/lang/Object;)D
+	public static final fun orderFlowImbalance (I)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun orderFlowImbalance$default (IILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun tradeImbalance (I)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun volumeProfile (Ljava/lang/Iterable;ID)Lio/github/kaboom420/indicators/VolumeProfile;
+	public static synthetic fun volumeProfile$default (Ljava/lang/Iterable;IDILjava/lang/Object;)Lio/github/kaboom420/indicators/VolumeProfile;
+}
+
+public final class io/github/kaboom420/indicators/Oscillator {
+	public fun <init> (DLjava/lang/Double;)V
+	public final fun component1 ()D
+	public final fun component2 ()Ljava/lang/Double;
+	public final fun copy (DLjava/lang/Double;)Lio/github/kaboom420/indicators/Oscillator;
+	public static synthetic fun copy$default (Lio/github/kaboom420/indicators/Oscillator;DLjava/lang/Double;ILjava/lang/Object;)Lio/github/kaboom420/indicators/Oscillator;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getHistogram ()Ljava/lang/Double;
+	public final fun getLine ()D
+	public final fun getSignal ()Ljava/lang/Double;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/kaboom420/indicators/Pivots {
+	public fun <init> (DDDDDDD)V
+	public final fun component1 ()D
+	public final fun component2 ()D
+	public final fun component3 ()D
+	public final fun component4 ()D
+	public final fun component5 ()D
+	public final fun component6 ()D
+	public final fun component7 ()D
+	public final fun copy (DDDDDDD)Lio/github/kaboom420/indicators/Pivots;
+	public static synthetic fun copy$default (Lio/github/kaboom420/indicators/Pivots;DDDDDDDILjava/lang/Object;)Lio/github/kaboom420/indicators/Pivots;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPivot ()D
+	public final fun getR1 ()D
+	public final fun getR2 ()D
+	public final fun getR3 ()D
+	public final fun getS1 ()D
+	public final fun getS2 ()D
+	public final fun getS3 ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/kaboom420/indicators/Print {
+	public fun <init> (JDZ)V
+	public final fun component1 ()J
+	public final fun component2 ()D
+	public final fun component3 ()Z
+	public final fun copy (JDZ)Lio/github/kaboom420/indicators/Print;
+	public static synthetic fun copy$default (Lio/github/kaboom420/indicators/Print;JDZILjava/lang/Object;)Lio/github/kaboom420/indicators/Print;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBuyerInitiated ()Z
+	public final fun getQuantity ()D
+	public final fun getTick ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/kaboom420/indicators/Quote {
+	public fun <init> (Lio/github/kaboom420/indicators/Level;Lio/github/kaboom420/indicators/Level;)V
+	public final fun component1 ()Lio/github/kaboom420/indicators/Level;
+	public final fun component2 ()Lio/github/kaboom420/indicators/Level;
+	public final fun copy (Lio/github/kaboom420/indicators/Level;Lio/github/kaboom420/indicators/Level;)Lio/github/kaboom420/indicators/Quote;
+	public static synthetic fun copy$default (Lio/github/kaboom420/indicators/Quote;Lio/github/kaboom420/indicators/Level;Lio/github/kaboom420/indicators/Level;ILjava/lang/Object;)Lio/github/kaboom420/indicators/Quote;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAsk ()Lio/github/kaboom420/indicators/Level;
+	public final fun getBid ()Lio/github/kaboom420/indicators/Level;
+	public final fun getImbalance ()D
+	public final fun getMicroprice ()D
+	public final fun getMid ()D
+	public final fun getSpread ()D
+	public final fun getSpreadBps ()Ljava/lang/Double;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/kaboom420/indicators/RangesKt {
+	public static final fun atr (IZ)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun atr$default (IZILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun bandwidth (ID)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun bandwidth$default (IDILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun bollinger (IDZ)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun bollinger$default (IDZILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun chaikinVolatility (II)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun chaikinVolatility$default (IIILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun choppiness (I)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun choppiness$default (IILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun donchian (I)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun donchian$default (IILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun envelope (IDZ)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun envelope$default (IDZILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun keltner (IDI)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun keltner$default (IDIILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun natr (I)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun natr$default (IILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun parkinson (ID)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun parkinson$default (IDILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun percentB (ID)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun percentB$default (IDILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun trueRange (Z)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun trueRange$default (ZILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun ulcer (I)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun ulcer$default (IILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun volatilityRatio (II)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun volatilityRatio$default (IIILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+}
+
+public final class io/github/kaboom420/indicators/Regression {
+	public fun <init> (DDD)V
+	public final fun component1 ()D
+	public final fun component2 ()D
+	public final fun component3 ()D
+	public final fun copy (DDD)Lio/github/kaboom420/indicators/Regression;
+	public static synthetic fun copy$default (Lio/github/kaboom420/indicators/Regression;DDDILjava/lang/Object;)Lio/github/kaboom420/indicators/Regression;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getIntercept ()D
+	public final fun getSlope ()D
+	public final fun getValue ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/kaboom420/indicators/ResampleKt {
+	public static final fun combine (Lio/github/kaboom420/indicators/Bar;Lio/github/kaboom420/indicators/Bar;)Lio/github/kaboom420/indicators/Bar;
+	public static final fun heikinAshi ()Lio/github/kaboom420/indicators/Indicator;
+	public static final fun resample (JJJ)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun resample$default (JJJILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun zip (Lio/github/kaboom420/indicators/Indicator;Lio/github/kaboom420/indicators/Indicator;Lkotlin/jvm/functions/Function2;)Lio/github/kaboom420/indicators/Indicator;
+}
+
+public final class io/github/kaboom420/indicators/Seed : java/lang/Enum {
+	public static final field AVERAGE Lio/github/kaboom420/indicators/Seed;
+	public static final field FIRST Lio/github/kaboom420/indicators/Seed;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/kaboom420/indicators/Seed;
+	public static fun values ()[Lio/github/kaboom420/indicators/Seed;
+}
+
+public final class io/github/kaboom420/indicators/SeriesKt {
+	public static final fun calculate (Lio/github/kaboom420/indicators/Indicator;[D)[D
+	public static final fun indicator (Lkotlin/jvm/functions/Function0;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun onClose (Lio/github/kaboom420/indicators/Indicator;)Lio/github/kaboom420/indicators/Indicator;
+}
+
+public final class io/github/kaboom420/indicators/SignalsKt {
+	public static final fun barsSince ()Lio/github/kaboom420/indicators/Indicator;
+	public static final fun classicPivots (Lio/github/kaboom420/indicators/Bar;)Lio/github/kaboom420/indicators/Pivots;
+	public static final fun crossing ()Lio/github/kaboom420/indicators/Indicator;
+	public static final fun crossover (D)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun crossunder (D)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun falling (I)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun falling$default (IILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun ichimoku (IIII)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun ichimoku$default (IIIIILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun pivotHigh (II)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun pivotHigh$default (IIILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun pivotLow (II)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun pivotLow$default (IIILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun rising (I)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun rising$default (IILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun sessionPivots (Lkotlin/jvm/functions/Function1;)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun sessionPivots$default (Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun valueWhen (I)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun valueWhen$default (IILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+}
+
+public final class io/github/kaboom420/indicators/StatisticsKt {
+	public static final fun change (I)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun change$default (IILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun correlation (I)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun highest (I)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun highestBars (I)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun historicalVolatility (ID)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun linreg (II)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun linreg$default (IIILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun logReturn (I)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun logReturn$default (IILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun lowest (I)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun lowestBars (I)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun meanDeviation (I)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun median (I)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun percentileRank (I)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun quantile (ID)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun regression (I)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun roc (I)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun roc$default (IILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun stdev (IZ)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun stdev$default (IZILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun variance (IZ)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun variance$default (IZILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun zScore (I)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun zScore$default (IILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+}
+
+public final class io/github/kaboom420/indicators/Studies : io/github/kaboom420/indicators/StudyLibrary {
+	public static final field INSTANCE Lio/github/kaboom420/indicators/Studies;
+	public final fun find (Ljava/lang/String;)Ljava/util/List;
+	public final fun get (Ljava/lang/String;)Lio/github/kaboom420/indicators/StudyDefinition;
+	public fun getAll ()Ljava/util/List;
+}
+
+public final class io/github/kaboom420/indicators/StudyDefinition : io/github/kaboom420/indicators/StudySpec {
+	public final fun create (Ljava/util/Map;Lio/github/kaboom420/indicators/Source;)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun create$default (Lio/github/kaboom420/indicators/StudyDefinition;Ljava/util/Map;Lio/github/kaboom420/indicators/Source;ILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public fun getDefaults ()Ljava/util/Map;
+	public fun getDots ()Ljava/util/Set;
+	public fun getGroup ()Ljava/lang/String;
+	public fun getHistogram ()Ljava/util/Set;
+	public fun getId ()Ljava/lang/String;
+	public fun getLevels ()Ljava/util/List;
+	public fun getName ()Ljava/lang/String;
+	public fun getOutputs ()Ljava/util/List;
+	public fun getOverlay ()Z
+	public fun getParameters ()Ljava/util/List;
+	public fun getSource ()Lio/github/kaboom420/indicators/Source;
+	public fun open (Ljava/util/Map;Lio/github/kaboom420/indicators/Source;)Lio/github/kaboom420/indicators/StudyRunner;
+}
+
+public final class io/github/kaboom420/indicators/Trend {
+	public fun <init> (DZ)V
+	public final fun component1 ()D
+	public final fun component2 ()Z
+	public final fun copy (DZ)Lio/github/kaboom420/indicators/Trend;
+	public static synthetic fun copy$default (Lio/github/kaboom420/indicators/Trend;DZILjava/lang/Object;)Lio/github/kaboom420/indicators/Trend;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPrice ()D
+	public final fun getRising ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/kaboom420/indicators/TrendKt {
+	public static final fun adx (II)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun adx$default (IIILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun aroon (I)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun aroon$default (IILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun chandelier (IDI)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun chandelier$default (IDIILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun dmi (II)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun dmi$default (IIILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun parabolicSar (DDD)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun parabolicSar$default (DDDILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun supertrend (ID)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun supertrend$default (IDILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun vortex (I)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun vortex$default (IILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+}
+
+public final class io/github/kaboom420/indicators/VolumeKt {
+	public static final fun accumulationDistribution ()Lio/github/kaboom420/indicators/Indicator;
+	public static final fun anchoredVwap (JLio/github/kaboom420/indicators/VolumePrice;)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun anchoredVwap$default (JLio/github/kaboom420/indicators/VolumePrice;ILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun chaikinOscillator (II)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun chaikinOscillator$default (IIILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun cmf (I)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun cmf$default (IILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun cvd (Lkotlin/jvm/functions/Function1;)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun cvd$default (Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun easeOfMovement (ID)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun easeOfMovement$default (IDILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun forceIndex (I)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun forceIndex$default (IILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun mfi (ILio/github/kaboom420/indicators/FlatWindow;)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun mfi$default (ILio/github/kaboom420/indicators/FlatWindow;ILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun moneyFlowVolume ()Lio/github/kaboom420/indicators/Indicator;
+	public static final fun nvi (D)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun nvi$default (DILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun obv (D)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun obv$default (DILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun pvi (D)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun pvi$default (DILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun pvt ()Lio/github/kaboom420/indicators/Indicator;
+	public static final fun relativeVolume (I)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun relativeVolume$default (IILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun sessionId (JJJ)J
+	public static synthetic fun sessionId$default (JJJILjava/lang/Object;)J
+	public static final fun volumeDelta ()Lio/github/kaboom420/indicators/Indicator;
+	public static final fun volumeOscillator (III)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun volumeOscillator$default (IIIILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun vwap (Lio/github/kaboom420/indicators/VolumePrice;Lkotlin/jvm/functions/Function1;)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun vwap$default (Lio/github/kaboom420/indicators/VolumePrice;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun vwma (ILio/github/kaboom420/indicators/VolumePrice;)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun vwma$default (ILio/github/kaboom420/indicators/VolumePrice;ILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+	public static final fun weightedPrice (Lio/github/kaboom420/indicators/VolumePrice;Lkotlin/jvm/functions/Function1;)Lio/github/kaboom420/indicators/Indicator;
+	public static synthetic fun weightedPrice$default (Lio/github/kaboom420/indicators/VolumePrice;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lio/github/kaboom420/indicators/Indicator;
+}
+
+public final class io/github/kaboom420/indicators/VolumePrice : java/lang/Enum {
+	public static final field CLOSE Lio/github/kaboom420/indicators/VolumePrice;
+	public static final field TRADED Lio/github/kaboom420/indicators/VolumePrice;
+	public static final field TYPICAL Lio/github/kaboom420/indicators/VolumePrice;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/kaboom420/indicators/VolumePrice;
+	public static fun values ()[Lio/github/kaboom420/indicators/VolumePrice;
+}
+
+public final class io/github/kaboom420/indicators/VolumeProfile {
+	public fun <init> (Ljava/util/List;Lio/github/kaboom420/indicators/Footprint;JJD)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Lio/github/kaboom420/indicators/Footprint;
+	public final fun component3 ()J
+	public final fun component4 ()J
+	public final fun component5 ()D
+	public final fun copy (Ljava/util/List;Lio/github/kaboom420/indicators/Footprint;JJD)Lio/github/kaboom420/indicators/VolumeProfile;
+	public static synthetic fun copy$default (Lio/github/kaboom420/indicators/VolumeProfile;Ljava/util/List;Lio/github/kaboom420/indicators/Footprint;JJDILjava/lang/Object;)Lio/github/kaboom420/indicators/VolumeProfile;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPointOfControl ()Lio/github/kaboom420/indicators/Footprint;
+	public final fun getRows ()Ljava/util/List;
+	public final fun getTotal ()D
+	public final fun getValueHigh ()J
+	public final fun getValueLow ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/kaboom420/indicators/WeightedPrice {
+	public fun <init> (DDD)V
+	public final fun bands (D)Lio/github/kaboom420/indicators/Bands;
+	public static synthetic fun bands$default (Lio/github/kaboom420/indicators/WeightedPrice;DILjava/lang/Object;)Lio/github/kaboom420/indicators/Bands;
+	public final fun component1 ()D
+	public final fun component2 ()D
+	public final fun component3 ()D
+	public final fun copy (DDD)Lio/github/kaboom420/indicators/WeightedPrice;
+	public static synthetic fun copy$default (Lio/github/kaboom420/indicators/WeightedPrice;DDDILjava/lang/Object;)Lio/github/kaboom420/indicators/WeightedPrice;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDeviation ()D
+	public final fun getValue ()D
+	public final fun getVolume ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+

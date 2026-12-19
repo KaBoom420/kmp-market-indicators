@@ -1,0 +1,127 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, js, linuxX64, macosArm64, wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <io.github.kaboom420:kmp-market-indicators-api>
+final enum class io.github.kaboom420.indicators/Source : kotlin/Enum<io.github.kaboom420.indicators/Source> { // io.github.kaboom420.indicators/Source|null[0]
+    enum entry CLOSE // io.github.kaboom420.indicators/Source.CLOSE|null[0]
+    enum entry HIGH // io.github.kaboom420.indicators/Source.HIGH|null[0]
+    enum entry HL2 // io.github.kaboom420.indicators/Source.HL2|null[0]
+    enum entry HLC3 // io.github.kaboom420.indicators/Source.HLC3|null[0]
+    enum entry LOW // io.github.kaboom420.indicators/Source.LOW|null[0]
+    enum entry OHLC4 // io.github.kaboom420.indicators/Source.OHLC4|null[0]
+    enum entry OPEN // io.github.kaboom420.indicators/Source.OPEN|null[0]
+    enum entry VOLUME // io.github.kaboom420.indicators/Source.VOLUME|null[0]
+
+    final val entries // io.github.kaboom420.indicators/Source.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.kaboom420.indicators/Source> // io.github.kaboom420.indicators/Source.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun value(io.github.kaboom420.indicators/Bar): kotlin/Double // io.github.kaboom420.indicators/Source.value|value(io.github.kaboom420.indicators.Bar){}[0]
+    final fun valueOf(kotlin/String): io.github.kaboom420.indicators/Source // io.github.kaboom420.indicators/Source.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.kaboom420.indicators/Source> // io.github.kaboom420.indicators/Source.values|values#static(){}[0]
+}
+
+abstract fun interface io.github.kaboom420.indicators/StudyRunner { // io.github.kaboom420.indicators/StudyRunner|null[0]
+    abstract fun update(io.github.kaboom420.indicators/Bar, kotlin/Boolean): kotlin/DoubleArray? // io.github.kaboom420.indicators/StudyRunner.update|update(io.github.kaboom420.indicators.Bar;kotlin.Boolean){}[0]
+}
+
+abstract interface io.github.kaboom420.indicators/StudyLibrary { // io.github.kaboom420.indicators/StudyLibrary|null[0]
+    abstract val all // io.github.kaboom420.indicators/StudyLibrary.all|{}all[0]
+        abstract fun <get-all>(): kotlin.collections/List<io.github.kaboom420.indicators/StudySpec> // io.github.kaboom420.indicators/StudyLibrary.all.<get-all>|<get-all>(){}[0]
+}
+
+abstract interface io.github.kaboom420.indicators/StudySpec { // io.github.kaboom420.indicators/StudySpec|null[0]
+    abstract val defaults // io.github.kaboom420.indicators/StudySpec.defaults|{}defaults[0]
+        abstract fun <get-defaults>(): kotlin.collections/Map<kotlin/String, kotlin/Double> // io.github.kaboom420.indicators/StudySpec.defaults.<get-defaults>|<get-defaults>(){}[0]
+    abstract val dots // io.github.kaboom420.indicators/StudySpec.dots|{}dots[0]
+        abstract fun <get-dots>(): kotlin.collections/Set<kotlin/Int> // io.github.kaboom420.indicators/StudySpec.dots.<get-dots>|<get-dots>(){}[0]
+    abstract val group // io.github.kaboom420.indicators/StudySpec.group|{}group[0]
+        abstract fun <get-group>(): kotlin/String // io.github.kaboom420.indicators/StudySpec.group.<get-group>|<get-group>(){}[0]
+    abstract val histogram // io.github.kaboom420.indicators/StudySpec.histogram|{}histogram[0]
+        abstract fun <get-histogram>(): kotlin.collections/Set<kotlin/Int> // io.github.kaboom420.indicators/StudySpec.histogram.<get-histogram>|<get-histogram>(){}[0]
+    abstract val id // io.github.kaboom420.indicators/StudySpec.id|{}id[0]
+        abstract fun <get-id>(): kotlin/String // io.github.kaboom420.indicators/StudySpec.id.<get-id>|<get-id>(){}[0]
+    abstract val levels // io.github.kaboom420.indicators/StudySpec.levels|{}levels[0]
+        abstract fun <get-levels>(): kotlin.collections/List<kotlin/Double> // io.github.kaboom420.indicators/StudySpec.levels.<get-levels>|<get-levels>(){}[0]
+    abstract val name // io.github.kaboom420.indicators/StudySpec.name|{}name[0]
+        abstract fun <get-name>(): kotlin/String // io.github.kaboom420.indicators/StudySpec.name.<get-name>|<get-name>(){}[0]
+    abstract val outputs // io.github.kaboom420.indicators/StudySpec.outputs|{}outputs[0]
+        abstract fun <get-outputs>(): kotlin.collections/List<kotlin/String> // io.github.kaboom420.indicators/StudySpec.outputs.<get-outputs>|<get-outputs>(){}[0]
+    abstract val overlay // io.github.kaboom420.indicators/StudySpec.overlay|{}overlay[0]
+        abstract fun <get-overlay>(): kotlin/Boolean // io.github.kaboom420.indicators/StudySpec.overlay.<get-overlay>|<get-overlay>(){}[0]
+    abstract val parameters // io.github.kaboom420.indicators/StudySpec.parameters|{}parameters[0]
+        abstract fun <get-parameters>(): kotlin.collections/List<io.github.kaboom420.indicators/Parameter> // io.github.kaboom420.indicators/StudySpec.parameters.<get-parameters>|<get-parameters>(){}[0]
+    abstract val source // io.github.kaboom420.indicators/StudySpec.source|{}source[0]
+        abstract fun <get-source>(): io.github.kaboom420.indicators/Source? // io.github.kaboom420.indicators/StudySpec.source.<get-source>|<get-source>(){}[0]
+
+    abstract fun open(kotlin.collections/Map<kotlin/String, kotlin/Double> = ..., io.github.kaboom420.indicators/Source? = ...): io.github.kaboom420.indicators/StudyRunner // io.github.kaboom420.indicators/StudySpec.open|open(kotlin.collections.Map<kotlin.String,kotlin.Double>;io.github.kaboom420.indicators.Source?){}[0]
+}
+
+final class io.github.kaboom420.indicators/Bar { // io.github.kaboom420.indicators/Bar|null[0]
+    constructor <init>(kotlin/Long, kotlin/Double, kotlin/Double, kotlin/Double, kotlin/Double, kotlin/Double = ..., kotlin/Double? = ..., kotlin/Double? = ...) // io.github.kaboom420.indicators/Bar.<init>|<init>(kotlin.Long;kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double?;kotlin.Double?){}[0]
+
+    final val buyVolume // io.github.kaboom420.indicators/Bar.buyVolume|{}buyVolume[0]
+        final fun <get-buyVolume>(): kotlin/Double? // io.github.kaboom420.indicators/Bar.buyVolume.<get-buyVolume>|<get-buyVolume>(){}[0]
+    final val close // io.github.kaboom420.indicators/Bar.close|{}close[0]
+        final fun <get-close>(): kotlin/Double // io.github.kaboom420.indicators/Bar.close.<get-close>|<get-close>(){}[0]
+    final val high // io.github.kaboom420.indicators/Bar.high|{}high[0]
+        final fun <get-high>(): kotlin/Double // io.github.kaboom420.indicators/Bar.high.<get-high>|<get-high>(){}[0]
+    final val hl2 // io.github.kaboom420.indicators/Bar.hl2|{}hl2[0]
+        final fun <get-hl2>(): kotlin/Double // io.github.kaboom420.indicators/Bar.hl2.<get-hl2>|<get-hl2>(){}[0]
+    final val hlc3 // io.github.kaboom420.indicators/Bar.hlc3|{}hlc3[0]
+        final fun <get-hlc3>(): kotlin/Double // io.github.kaboom420.indicators/Bar.hlc3.<get-hlc3>|<get-hlc3>(){}[0]
+    final val low // io.github.kaboom420.indicators/Bar.low|{}low[0]
+        final fun <get-low>(): kotlin/Double // io.github.kaboom420.indicators/Bar.low.<get-low>|<get-low>(){}[0]
+    final val ohlc4 // io.github.kaboom420.indicators/Bar.ohlc4|{}ohlc4[0]
+        final fun <get-ohlc4>(): kotlin/Double // io.github.kaboom420.indicators/Bar.ohlc4.<get-ohlc4>|<get-ohlc4>(){}[0]
+    final val open // io.github.kaboom420.indicators/Bar.open|{}open[0]
+        final fun <get-open>(): kotlin/Double // io.github.kaboom420.indicators/Bar.open.<get-open>|<get-open>(){}[0]
+    final val time // io.github.kaboom420.indicators/Bar.time|{}time[0]
+        final fun <get-time>(): kotlin/Long // io.github.kaboom420.indicators/Bar.time.<get-time>|<get-time>(){}[0]
+    final val turnover // io.github.kaboom420.indicators/Bar.turnover|{}turnover[0]
+        final fun <get-turnover>(): kotlin/Double? // io.github.kaboom420.indicators/Bar.turnover.<get-turnover>|<get-turnover>(){}[0]
+    final val volume // io.github.kaboom420.indicators/Bar.volume|{}volume[0]
+        final fun <get-volume>(): kotlin/Double // io.github.kaboom420.indicators/Bar.volume.<get-volume>|<get-volume>(){}[0]
+
+    final fun component1(): kotlin/Long // io.github.kaboom420.indicators/Bar.component1|component1(){}[0]
+    final fun component2(): kotlin/Double // io.github.kaboom420.indicators/Bar.component2|component2(){}[0]
+    final fun component3(): kotlin/Double // io.github.kaboom420.indicators/Bar.component3|component3(){}[0]
+    final fun component4(): kotlin/Double // io.github.kaboom420.indicators/Bar.component4|component4(){}[0]
+    final fun component5(): kotlin/Double // io.github.kaboom420.indicators/Bar.component5|component5(){}[0]
+    final fun component6(): kotlin/Double // io.github.kaboom420.indicators/Bar.component6|component6(){}[0]
+    final fun component7(): kotlin/Double? // io.github.kaboom420.indicators/Bar.component7|component7(){}[0]
+    final fun component8(): kotlin/Double? // io.github.kaboom420.indicators/Bar.component8|component8(){}[0]
+    final fun copy(kotlin/Long = ..., kotlin/Double = ..., kotlin/Double = ..., kotlin/Double = ..., kotlin/Double = ..., kotlin/Double = ..., kotlin/Double? = ..., kotlin/Double? = ...): io.github.kaboom420.indicators/Bar // io.github.kaboom420.indicators/Bar.copy|copy(kotlin.Long;kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double?;kotlin.Double?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.kaboom420.indicators/Bar.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.kaboom420.indicators/Bar.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.kaboom420.indicators/Bar.toString|toString(){}[0]
+}
+
+final class io.github.kaboom420.indicators/Parameter { // io.github.kaboom420.indicators/Parameter|null[0]
+    constructor <init>(kotlin/String, kotlin/Double, kotlin/Double = ..., kotlin/Double = ..., kotlin/Boolean = ...) // io.github.kaboom420.indicators/Parameter.<init>|<init>(kotlin.String;kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Boolean){}[0]
+
+    final val default // io.github.kaboom420.indicators/Parameter.default|{}default[0]
+        final fun <get-default>(): kotlin/Double // io.github.kaboom420.indicators/Parameter.default.<get-default>|<get-default>(){}[0]
+    final val integer // io.github.kaboom420.indicators/Parameter.integer|{}integer[0]
+        final fun <get-integer>(): kotlin/Boolean // io.github.kaboom420.indicators/Parameter.integer.<get-integer>|<get-integer>(){}[0]
+    final val max // io.github.kaboom420.indicators/Parameter.max|{}max[0]
+        final fun <get-max>(): kotlin/Double // io.github.kaboom420.indicators/Parameter.max.<get-max>|<get-max>(){}[0]
+    final val min // io.github.kaboom420.indicators/Parameter.min|{}min[0]
+        final fun <get-min>(): kotlin/Double // io.github.kaboom420.indicators/Parameter.min.<get-min>|<get-min>(){}[0]
+    final val name // io.github.kaboom420.indicators/Parameter.name|{}name[0]
+        final fun <get-name>(): kotlin/String // io.github.kaboom420.indicators/Parameter.name.<get-name>|<get-name>(){}[0]
+
+    final fun accepts(kotlin/Double): kotlin/Boolean // io.github.kaboom420.indicators/Parameter.accepts|accepts(kotlin.Double){}[0]
+    final fun component1(): kotlin/String // io.github.kaboom420.indicators/Parameter.component1|component1(){}[0]
+    final fun component2(): kotlin/Double // io.github.kaboom420.indicators/Parameter.component2|component2(){}[0]
+    final fun component3(): kotlin/Double // io.github.kaboom420.indicators/Parameter.component3|component3(){}[0]
+    final fun component4(): kotlin/Double // io.github.kaboom420.indicators/Parameter.component4|component4(){}[0]
+    final fun component5(): kotlin/Boolean // io.github.kaboom420.indicators/Parameter.component5|component5(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/Double = ..., kotlin/Double = ..., kotlin/Double = ..., kotlin/Boolean = ...): io.github.kaboom420.indicators/Parameter // io.github.kaboom420.indicators/Parameter.copy|copy(kotlin.String;kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Boolean){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.kaboom420.indicators/Parameter.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.kaboom420.indicators/Parameter.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.kaboom420.indicators/Parameter.toString|toString(){}[0]
+}

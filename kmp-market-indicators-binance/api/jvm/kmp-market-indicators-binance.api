@@ -1,0 +1,27 @@
+public final class io/github/kaboom420/indicators/binance/AdapterKt {
+	public static final fun imbalance (Lio/github/kaboom420/binance/Depth;IZ)D
+	public static synthetic fun imbalance$default (Lio/github/kaboom420/binance/Depth;IZILjava/lang/Object;)D
+	public static final fun study (Lkotlinx/coroutines/flow/Flow;Lio/github/kaboom420/indicators/Indicator;Ljava/lang/Long;Ljava/util/List;)Lkotlinx/coroutines/flow/Flow;
+	public static synthetic fun study$default (Lkotlinx/coroutines/flow/Flow;Lio/github/kaboom420/indicators/Indicator;Ljava/lang/Long;Ljava/util/List;ILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
+	public static final fun toBar (Lio/github/kaboom420/binance/Candle;)Lio/github/kaboom420/indicators/Bar;
+	public static final fun toLevel (Lio/github/kaboom420/binance/Level;)Lio/github/kaboom420/indicators/Level;
+	public static final fun toPrint-w0XOCtI (Lio/github/kaboom420/binance/AggregateTrade;Ljava/lang/String;)Lio/github/kaboom420/indicators/Print;
+	public static final fun toPrint-w0XOCtI (Lio/github/kaboom420/binance/Trade;Ljava/lang/String;)Lio/github/kaboom420/indicators/Print;
+	public static final fun toQuote (Lio/github/kaboom420/binance/BookTicker;)Lio/github/kaboom420/indicators/Quote;
+}
+
+public final class io/github/kaboom420/indicators/binance/Reading {
+	public fun <init> (Lio/github/kaboom420/binance/CandleUpdate;Ljava/lang/Object;J)V
+	public final fun component1 ()Lio/github/kaboom420/binance/CandleUpdate;
+	public final fun component2 ()Ljava/lang/Object;
+	public final fun component3 ()J
+	public final fun copy (Lio/github/kaboom420/binance/CandleUpdate;Ljava/lang/Object;J)Lio/github/kaboom420/indicators/binance/Reading;
+	public static synthetic fun copy$default (Lio/github/kaboom420/indicators/binance/Reading;Lio/github/kaboom420/binance/CandleUpdate;Ljava/lang/Object;JILjava/lang/Object;)Lio/github/kaboom420/indicators/binance/Reading;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCompleted ()J
+	public final fun getUpdate ()Lio/github/kaboom420/binance/CandleUpdate;
+	public final fun getValue ()Ljava/lang/Object;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+

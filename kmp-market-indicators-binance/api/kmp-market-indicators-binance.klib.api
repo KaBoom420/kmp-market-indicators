@@ -1,0 +1,34 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, js, linuxX64, macosArm64, wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <io.github.kaboom420:kmp-market-indicators-binance>
+final class <#A: kotlin/Any> io.github.kaboom420.indicators.binance/Reading { // io.github.kaboom420.indicators.binance/Reading|null[0]
+    constructor <init>(io.github.kaboom420.binance/CandleUpdate, #A?, kotlin/Long) // io.github.kaboom420.indicators.binance/Reading.<init>|<init>(io.github.kaboom420.binance.CandleUpdate;1:0?;kotlin.Long){}[0]
+
+    final val completed // io.github.kaboom420.indicators.binance/Reading.completed|{}completed[0]
+        final fun <get-completed>(): kotlin/Long // io.github.kaboom420.indicators.binance/Reading.completed.<get-completed>|<get-completed>(){}[0]
+    final val update // io.github.kaboom420.indicators.binance/Reading.update|{}update[0]
+        final fun <get-update>(): io.github.kaboom420.binance/CandleUpdate // io.github.kaboom420.indicators.binance/Reading.update.<get-update>|<get-update>(){}[0]
+    final val value // io.github.kaboom420.indicators.binance/Reading.value|{}value[0]
+        final fun <get-value>(): #A? // io.github.kaboom420.indicators.binance/Reading.value.<get-value>|<get-value>(){}[0]
+
+    final fun component1(): io.github.kaboom420.binance/CandleUpdate // io.github.kaboom420.indicators.binance/Reading.component1|component1(){}[0]
+    final fun component2(): #A? // io.github.kaboom420.indicators.binance/Reading.component2|component2(){}[0]
+    final fun component3(): kotlin/Long // io.github.kaboom420.indicators.binance/Reading.component3|component3(){}[0]
+    final fun copy(io.github.kaboom420.binance/CandleUpdate = ..., #A? = ..., kotlin/Long = ...): io.github.kaboom420.indicators.binance/Reading<#A> // io.github.kaboom420.indicators.binance/Reading.copy|copy(io.github.kaboom420.binance.CandleUpdate;1:0?;kotlin.Long){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.kaboom420.indicators.binance/Reading.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.kaboom420.indicators.binance/Reading.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.kaboom420.indicators.binance/Reading.toString|toString(){}[0]
+}
+
+final fun (io.github.kaboom420.binance/AggregateTrade).io.github.kaboom420.indicators.binance/toPrint(io.github.kaboom420.binance/Decimal): io.github.kaboom420.indicators/Print // io.github.kaboom420.indicators.binance/toPrint|toPrint@io.github.kaboom420.binance.AggregateTrade(io.github.kaboom420.binance.Decimal){}[0]
+final fun (io.github.kaboom420.binance/BookTicker).io.github.kaboom420.indicators.binance/toQuote(): io.github.kaboom420.indicators/Quote // io.github.kaboom420.indicators.binance/toQuote|toQuote@io.github.kaboom420.binance.BookTicker(){}[0]
+final fun (io.github.kaboom420.binance/Candle).io.github.kaboom420.indicators.binance/toBar(): io.github.kaboom420.indicators/Bar // io.github.kaboom420.indicators.binance/toBar|toBar@io.github.kaboom420.binance.Candle(){}[0]
+final fun (io.github.kaboom420.binance/Depth).io.github.kaboom420.indicators.binance/imbalance(kotlin/Int, kotlin/Boolean = ...): kotlin/Double // io.github.kaboom420.indicators.binance/imbalance|imbalance@io.github.kaboom420.binance.Depth(kotlin.Int;kotlin.Boolean){}[0]
+final fun (io.github.kaboom420.binance/Level).io.github.kaboom420.indicators.binance/toLevel(): io.github.kaboom420.indicators/Level // io.github.kaboom420.indicators.binance/toLevel|toLevel@io.github.kaboom420.binance.Level(){}[0]
+final fun (io.github.kaboom420.binance/Trade).io.github.kaboom420.indicators.binance/toPrint(io.github.kaboom420.binance/Decimal): io.github.kaboom420.indicators/Print // io.github.kaboom420.indicators.binance/toPrint|toPrint@io.github.kaboom420.binance.Trade(io.github.kaboom420.binance.Decimal){}[0]
+final fun <#A: kotlin/Any> (kotlinx.coroutines.flow/Flow<io.github.kaboom420.binance/CandleUpdate>).io.github.kaboom420.indicators.binance/study(io.github.kaboom420.indicators/Indicator<io.github.kaboom420.indicators/Bar, #A>, kotlin/Long? = ..., kotlin.collections/List<io.github.kaboom420.binance/Candle> = ...): kotlinx.coroutines.flow/Flow<io.github.kaboom420.indicators.binance/Reading<#A>> // io.github.kaboom420.indicators.binance/study|study@kotlinx.coroutines.flow.Flow<io.github.kaboom420.binance.CandleUpdate>(io.github.kaboom420.indicators.Indicator<io.github.kaboom420.indicators.Bar,0:0>;kotlin.Long?;kotlin.collections.List<io.github.kaboom420.binance.Candle>){0§<kotlin.Any>}[0]
