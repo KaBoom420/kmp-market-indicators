@@ -2,8 +2,8 @@ package io.github.kaboom420.indicators
 
 import kotlin.math.abs
 import kotlin.math.exp
+import kotlin.math.floor
 import kotlin.math.max
-import kotlin.math.roundToInt
 import kotlin.math.sqrt
 
 /** Initial value convention for recursive filters. */
@@ -115,11 +115,11 @@ public fun trima(period: Int): Scalar {
     return sma((period + 1) / 2).then(sma(period / 2 + 1))
 }
 
-/** Hull moving average. Half the length rounds down, the square root rounds to nearest. */
+/** Hull moving average. Half the length and the square root both round down, as in Pine `ta.hma`. */
 public fun hma(period: Int): Scalar = indicator {
     val slow = wma(period)
     val fast = wma(max(1, period / 2))
-    val out = wma(sqrt(period.toDouble()).roundToInt())
+    val out = wma(max(1, floor(sqrt(period.toDouble())).toInt()))
     Evaluation { x, commit ->
         val a = fast.step(x, commit)
         val b = slow.step(x, commit)

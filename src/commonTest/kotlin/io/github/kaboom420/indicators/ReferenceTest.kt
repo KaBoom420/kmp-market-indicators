@@ -53,6 +53,26 @@ class ReferenceTest {
         }
     }
 
+    @Test fun hullAverageRoundsTheSquareRootDown() {
+        val rng = Random(4242)
+        val data = List(400) { rng.nextInt(-500, 500) / 4.0 }
+        fun direct(w: List<Double>): Double = w.indices.sumOf { (it + 1) * w[it] } / (w.size * (w.size + 1) / 2.0)
+        // 7, 14 and 15 are lengths where rounding to nearest would pick a longer final WMA.
+        for (n in listOf(4, 7, 14, 15, 20)) {
+            val half = max(1, n / 2)
+            val root = floor(sqrt(n.toDouble())).toInt()
+            val raw = data.indices.map { i ->
+                if (i + 1 < n) null else 2 * direct(data.subList(i + 1 - half, i + 1)) - direct(data.subList(i + 1 - n, i + 1))
+            }
+            val stream = hma(n)
+            for (i in data.indices) {
+                val actual = stream.push(data[i])
+                if (i + 1 < n + root - 1) assertNull(actual) else
+                    near(direct(raw.subList(i + 1 - root, i + 1).map { it!! }), actual)
+            }
+        }
+    }
+
     @Test fun highOffsetsAndSmallPriceChanges() {
         val sd = stdev(40)
         val ma = wma(40)
